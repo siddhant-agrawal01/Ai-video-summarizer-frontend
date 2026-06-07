@@ -30,6 +30,8 @@ export default {
       fontFamily: {
         display: ['SF Pro Display', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         body:    ['SF Pro Text', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif:   ['Cormorant Garamond', 'Georgia', 'serif'],
+        script:  ['Pinyon Script', 'cursive'],
       },
       fontSize: {
         'hero':       ['56px', { lineHeight: '1.07', letterSpacing: '-0.28px', fontWeight: '600' }],

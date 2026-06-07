@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import GlobalNav from './components/GlobalNav';
-import HeroInput from './components/HeroInput';
+import LandingPage from './components/LandingPage';
 import MarkdownContent from './components/MarkdownContent';
 import { processVideo } from './api';
 
@@ -30,7 +30,7 @@ export default function App() {
 
       <main className="pt-[44px]">
         {!result && (
-          <HeroInput onSubmit={handleSubmit} isProcessing={isProcessing} />
+          <LandingPage onSubmit={handleSubmit} isProcessing={isProcessing} />
         )}
 
         {error && (

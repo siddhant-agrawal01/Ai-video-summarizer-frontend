@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
  * HeroInput — The landing hero tile where users submit a video source.
  * Design.md: tile-light, hero-display 56px, lead 28px, btn-primary pill.
  */
-export default function HeroInput({ onSubmit, isProcessing }) {
+export default function HeroInput({ onSubmit, isProcessing, compact = false }) {
   const [source, setSource] = useState('');
   const [language, setLanguage] = useState('english');
   const [inputMode, setInputMode] = useState('url'); // 'url' | 'file'
@@ -33,22 +33,24 @@ export default function HeroInput({ onSubmit, isProcessing }) {
   return (
     <section
       id="hero-input"
-      className="tile-light min-h-[calc(100vh-44px)] flex flex-col items-center justify-center px-6"
+      className={compact ? "w-full max-w-[600px] mx-auto py-4" : "tile-light min-h-[calc(100vh-44px)] flex flex-col items-center justify-center px-6"}
     >
       {/* Headline */}
-      <div className="animate-fade-up max-w-[680px] text-center mb-12">
-        <h1 className="font-display text-hero text-ink mb-4">
-          Meeting AI
-        </h1>
-        <p className="font-display text-lead text-ink-muted-80">
-          Drop a video. Get the summary, action items, decisions, and a chatbot — instantly.
-        </p>
-      </div>
+      {!compact && (
+        <div className="animate-fade-up max-w-[680px] text-center mb-12">
+          <h1 className="font-display text-hero text-ink mb-4">
+            Meeting AI
+          </h1>
+          <p className="font-display text-lead text-ink-muted-80">
+            Drop a video. Get the summary, action items, decisions, and a chatbot — instantly.
+          </p>
+        </div>
+      )}
 
       {/* Input Card */}
       <div
-        className="animate-fade-up w-full max-w-[600px] bg-parchment rounded-apple-lg p-8"
-        style={{ animationDelay: '0.15s' }}
+        className={`w-full bg-parchment rounded-apple-lg p-8 ${!compact ? 'animate-fade-up' : ''}`}
+        style={!compact ? { animationDelay: '0.15s' } : {}}
       >
         {/* Mode Switcher */}
         <div className="flex items-center gap-2 mb-6">
@@ -182,8 +184,8 @@ export default function HeroInput({ onSubmit, isProcessing }) {
 
       {/* Hint */}
       <p
-        className="animate-fade-up mt-6 text-fine text-ink-muted-48 font-body max-w-[400px] text-center"
-        style={{ animationDelay: '0.3s' }}
+        className={`mt-6 text-fine text-ink-muted-48 font-body max-w-[400px] text-center ${!compact ? 'animate-fade-up' : ''}`}
+        style={!compact ? { animationDelay: '0.3s' } : {}}
       >
         Supports YouTube links and local audio/video files.
         Processing may take 2–5 minutes depending on length.
